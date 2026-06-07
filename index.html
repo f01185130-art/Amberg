@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Pflege B2 Matching Game</title>
+<style>
+body { font-family: Arial; text-align: center; background:#f4f4f4; }
+.container { margin:20px auto; width:90%; max-width:900px; }
+button { margin:5px; padding:10px; cursor:pointer; }
+.correct { background:lightgreen; }
+.wrong { background:salmon; }
+</style>
+</head>
+
+<body>
+
+<h1>Welcome Amberg students!</h1>
+<h2>🎮 Pflege-Profi Matching Game (B2)</h2>
+
+<div class="container">
+
+<h3>🧠 Match the German word with English</h3>
+
+<div id="german"></div>
+<div id="english"></div>
+
+<p id="result"></p>
+
+<hr>
+
+<h3>✍️ Sentence Correction</h3>
+<p id="sentence"></p>
+<button onclick="showCorrection()">Show Answer</button>
+<p id="correction"></p>
+
+<hr>
+
+<h3>🧩 Sprachbaustein</h3>
+<p>Ich ______ den Patienten. (beobachten)</p>
+<button onclick="fillAnswer()">Show Answer</button>
+<p id="fill"></p>
+
+<hr>
+
+<h3>🗣️ Speaking (TELC)</h3>
+<p>Patient hat Atemnot und Schmerzen. What do you say?</p>
+<button onclick="showSpeaking()">Sample Answer</button>
+<p id="speaking"></p>
+
+<hr>
+
+<h3>🎤 Kurzvortrag</h3>
+<button onclick="showVortrag()">Show</button>
+<p id="vortrag"></p>
+
+<hr>
+
+<h3>🔍 Word Hunt</h3>
+<p>Find 3 words: Pflege, Patient, Schmerz</p>
+<p>Text: Der Patient hat Schmerz. Die Pflege hilft.</p>
+
+</div>
+
+<h2>German shepherd 🐕</h2>
+
+<script>
+
+const pairs = [
+["die Pflege","care"],
+["der Patient","patient"],
+["die Diagnose","diagnosis"],
+["die Therapie","therapy"],
+["beobachten","to observe"],
+["überwachen","to monitor"],
+["messen","to measure"],
+["verabreichen","to administer"],
+["das Medikament","medication"],
+["die Tablette","tablet"],
+["der Schmerz","pain"],
+["Fieber","fever"],
+["Husten","cough"],
+["Atemnot","shortness of breath"],
+["die Körperpflege","personal hygiene"],
+["die Infektion","infection"],
+["der Katheter","catheter"],
+["dokumentieren","to document"],
+["informieren","to inform"],
+["die Operation","operation"]
+];
+
+let selectedGerman = "";
+
+function loadGame() {
+    const gDiv = document.getElementById("german");
+    const eDiv = document.getElementById("english");
+
+    pairs.forEach(pair => {
+        let btn = document.createElement("button");
+        btn.innerText = pair[0];
+        btn.onclick = () => selectedGerman = pair;
+        gDiv.appendChild(btn);
+    });
+
+    pairs.sort(() => Math.random() - 0.5).forEach(pair => {
+        let btn = document.createElement("button");
+        btn.innerText = pair[1];
+        btn.onclick = () => checkMatch(pair[1]);
+        eDiv.appendChild(btn);
+    });
+}
+
+function checkMatch(eng) {
+    let res = document.getElementById("result");
+
+    if(selectedGerman && selectedGerman[1] === eng){
+        res.innerHTML = "✅ Correct! → " + selectedGerman[0] + " = " + eng + 
+        "<br>EN: " + eng;
+    } else {
+        res.innerHTML = "❌ Wrong! Correct: " + selectedGerman[0] + " = " + selectedGerman[1] + 
+        "<br>EN: " + selectedGerman[1];
+    }
+}
+
+function showCorrection(){
+    document.getElementById("sentence").innerText = "❌ Ich messen der Blutdruck.";
+    document.getElementById("correction").innerHTML =
+    "✅ Ich messe den Blutdruck.<br>EN: I measure the blood pressure.";
+}
+
+function fillAnswer(){
+    document.getElementById("fill").innerHTML =
+    "✅ beobachte<br>EN: observe";
+}
+
+function showSpeaking(){
+    document.getElementById("speaking").innerHTML =
+    "Der Patient hat Atemnot und Schmerzen. Ich überwache den Zustand und messe den Puls. Ich informiere sofort den Arzt und dokumentiere alles.<br><br>EN: The patient has shortness of breath and pain. I monitor the condition and measure the pulse. I inform the doctor immediately and document everything.";
+}
+
+function showVortrag(){
+    document.getElementById("vortrag").innerHTML =
+    "Die Pflege ist wichtig für die Gesundheit. Wir versorgen den Patienten und achten auf Hygiene. Medikamente werden regelmäßig verabreicht.<br><br>EN: Care is important for health. We care for the patient and pay attention to hygiene. Medication is administered regularly.";
+}
+
+loadGame();
+
+</script>
+
+</body>
+</html>
